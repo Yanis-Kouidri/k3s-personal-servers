@@ -9,11 +9,14 @@ global:
 
 # The chart defaults to bitnami/postgresql:latest -- the only tag Bitnami still
 # publishes for free -- so any pod restart could pull a new PostgreSQL major
-# over a data directory it cannot open. Pinned by digest to what was running
-# (PostgreSQL 18.4) when this was written. Nothing bumps it automatically: take a
-# backup, then update the digest on purpose.
+# over a data directory it cannot open. Pinned by digest instead. Nothing bumps
+# it automatically: take a backup, then update the digest on purpose, after
+# checking that `latest` is still the same PostgreSQL major (APP_VERSION in the
+# image config) and reading the release notes' "Migration" section.
+#
+# PostgreSQL 18.7.0 (bitnami/postgresql:latest built 2026-11-29), was 18.4.
 image:
-  digest: "sha256:db2312d9b243afa8c3b3f5496e478d17d0dff9791d06f3b93b9567abd86ae92f"
+  digest: "sha256:8e5143aaefb1a46693252f87a3119d2bc2564e1e74b27fed6b287a5437808c0e"
 
 primary:
   # Follows SonarQube: on its own it serves nothing.
