@@ -10,7 +10,14 @@
 # Failover requires several servers on the SAME link, hence this file.
 #
 # Numbered 99 so it wins over 50-cloud-init.yaml, which cloud-init may regenerate.
-# OVH stays primary; 1.1.1.1 and 9.9.9.9 are only used when it stops answering.
+# OVH stays primary; 1.1.1.1 and 8.8.8.8 are only used when it stops answering.
+#
+# Every server listed here must answer from this VPS: CoreDNS forwards to all of
+# them at random and passes a REFUSED reply straight back instead of failing over.
+# Quad9 (9.9.9.9) was dropped for that reason on 2026-11-29: it refuses every query
+# from France ("EDE 18 Prohibited: French legal constraints"), which made one Flux
+# fetch in three fail with "lookup github.com ... server misbehaving".
+# Check each one with: dig @<ip> github.com | grep status
 #
 # Install to /etc/netplan/99-dns-resilience.yaml with mode 0600, then:
 #   sudo netplan generate && sudo networkctl reload
@@ -24,4 +31,4 @@ network:
         addresses:
           - 213.186.33.99
           - 1.1.1.1
-          - 9.9.9.9
+          - 8.8.8.8
