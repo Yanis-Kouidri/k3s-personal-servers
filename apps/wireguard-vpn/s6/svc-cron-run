@@ -1,0 +1,5 @@
+#!/bin/bash
+# Replaces the image's /etc/s6-overlay/s6-rc.d/svc-cron/run (mounted by the
+# Deployment, see the comment on that mount). The service stays defined so s6
+# is happy, it just never starts crond.
+exec sleep infinity

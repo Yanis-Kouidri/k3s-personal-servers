@@ -22,3 +22,9 @@ configMapGenerator:
       - templates/server.conf
       - templates/peer.conf
       - templates/Corefile
+  # Replacement for the image's cron service, see the svc-cron-run mount in
+  # the Deployment.
+  - name: wireguard-s6-overrides
+    namespace: wireguard
+    files:
+      - s6/svc-cron-run
