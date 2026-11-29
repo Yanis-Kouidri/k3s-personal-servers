@@ -106,6 +106,17 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /config
+            # The image starts busybox crond whenever root has a crontab, and it
+            # does: the Alpine default, whose /etc/periodic/* folders are all empty.
+            # crond forks a child for each of those empty runs (every 15 min and
+            # hourly) and the child crashes with a general protection fault in
+            # musl -- ~120 kernel "traps: busybox" lines a day -- presumably
+            # because it lacks SETUID/SETGID, which the capability list above
+            # deliberately leaves out. Nothing is lost by not running it.
+            - name: s6-overrides
+              mountPath: /etc/s6-overlay/s6-rc.d/svc-cron/run
+              subPath: svc-cron-run
+              readOnly: true
           resources:
             requests:
               memory: "256Mi"
@@ -135,3 +146,7 @@ spec:
         - name: templates
           configMap:
             name: wireguard-templates
+        - name: s6-overrides
+          configMap:
+            name: wireguard-s6-overrides
+            defaultMode: 0755
