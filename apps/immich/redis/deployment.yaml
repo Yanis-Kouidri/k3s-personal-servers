@@ -32,7 +32,7 @@ spec:
           # The Alpine suffix is part of the tag: once upstream moves to a new Alpine,
           # no newer valkey is published under the old suffix and Renovate stops
           # proposing updates (9.1.0-alpine3.23 stayed stuck behind several UAF fixes).
-          image: docker.io/valkey/valkey:9.2.1-alpine3.24@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
+          image: docker.io/valkey/valkey:9.2.1-alpine3.24@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
           # No capability left. Valkey only writes its RDB snapshot to /data, an
           # emptyDir: a cache, it was already lost with the container before.
           securityContext:
