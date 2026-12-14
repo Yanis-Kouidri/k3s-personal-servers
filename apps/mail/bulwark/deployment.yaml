@@ -48,6 +48,11 @@ spec:
               value: Kouidri Webmail
             - name: BULWARK_TELEMETRY
               value: "off"
+            # Hourly update check against version.telemetry.bulwarkmail.org. The
+            # NetworkPolicy blocks that egress, so it only logged "fetch failed";
+            # Renovate tracks new releases instead.
+            - name: BULWARK_UPDATE_CHECK
+              value: "off"
             - name: TRUSTED_PROXY_DEPTH
               value: "1"
           ports:
