@@ -34,7 +34,7 @@ spec:
       # both allowed by the namespace's baseline profile.
       initContainers:
         - name: fix-ownership
-          image: ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+          image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
           command:
             - sh
             - -c
@@ -56,7 +56,7 @@ spec:
             - name: server-storage
               mountPath: /data
       containers:
-        - image: ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+        - image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
           name: immich-server
           securityContext:
             runAsNonRoot: true
@@ -123,6 +123,10 @@ spec:
               mountPath: /data
             - name: tmp
               mountPath: /tmp
+            # Recommended since v4 for data Immich can download again; the root
+            # filesystem is read-only, so it needs a volume of its own.
+            - name: cache
+              mountPath: /cache
           resources:
             requests:
               # Sized on what it actually holds (~700Mi resident). At 256Mi it sat
@@ -147,4 +151,6 @@ spec:
           persistentVolumeClaim:
             claimName: server-immich-pvc
         - name: tmp
+          emptyDir: {}
+        - name: cache
           emptyDir: {}
