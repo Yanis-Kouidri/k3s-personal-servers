@@ -10,6 +10,10 @@ data:
   # the web UI. v4 enables passkeys by default, which would add a login that skips
   # Authentik while password login is off.
   IMMICH_CONFIG_PASSKEY_ENABLED: "false"
+  # Smart Search model. Changing it makes every stored embedding useless: restart
+  # immich-server, then run Administration > Jobs > Smart Search > All, and
+  # Duplicate Detection > All after it.
+  IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: ViT-B-16-SigLIP2__webli
   # Redis
   REDIS_PORT: "6379"
   REDIS_HOSTNAME: redis
