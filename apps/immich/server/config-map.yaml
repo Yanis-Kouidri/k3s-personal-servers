@@ -6,7 +6,10 @@ metadata:
 data:
   # Immich
   TZ: "Europe/Paris"
-  IMMICH_VERSION: "2"
+  # Any admin setting can be set as IMMICH_CONFIG_<PATH>; it is then read-only in
+  # the web UI. v4 enables passkeys by default, which would add a login that skips
+  # Authentik while password login is off.
+  IMMICH_CONFIG_PASSKEY_ENABLED: "false"
   # Redis
   REDIS_PORT: "6379"
   REDIS_HOSTNAME: redis
