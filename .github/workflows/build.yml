@@ -37,7 +37,7 @@ env:
   # renovate: datasource=github-releases depName=gitleaks/gitleaks extractVersion=^v(?<version>.+)$
   GITLEAKS_VERSION: "8.30.1"
   # renovate: datasource=github-releases depName=koalaman/shellcheck extractVersion=^v(?<version>.+)$
-  SHELLCHECK_VERSION: "0.11.0"
+  SHELLCHECK_VERSION: "0.12.0"
   # Upstream publishes no checksum file, so the archive's sha256 is pinned here.
   # Renovate bumps the version above but not this: its PR fails until this is
   # updated by hand (see the Install shellcheck step for how to get the value).
