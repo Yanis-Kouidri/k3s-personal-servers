@@ -33,7 +33,7 @@ spec:
         # default umask, world-readable with the server's private key in it. Rendered
         # over the existing file, it keeps its mode, which is reset to 0600 here.
         - name: install-templates
-          image: linuxserver/wireguard:1.0.20260223@sha256:86067540fddbd991baa16ddb21ece0f51af2fad829ab2221c443d3e6b243bff3
+          image: linuxserver/wireguard:1.0.20260223@sha256:1f8e03a8c67d9c8ce1c468cd467f78de58c87caf5ac98fb97a2a944c88168aa5
           command:
             - sh
             - -c
@@ -68,7 +68,7 @@ spec:
               cpu: "100m"
       containers:
         - name: wireguard
-          image: linuxserver/wireguard:1.0.20260223@sha256:86067540fddbd991baa16ddb21ece0f51af2fad829ab2221c443d3e6b243bff3
+          image: linuxserver/wireguard:1.0.20260223@sha256:1f8e03a8c67d9c8ce1c468cd467f78de58c87caf5ac98fb97a2a944c88168aa5
           securityContext:
             # NET_ADMIN used to be added on top of the default capability set, so the
             # container kept everything it was given plus NET_ADMIN. Drop the lot
